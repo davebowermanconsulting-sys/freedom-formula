@@ -11,7 +11,8 @@ const OUT = path.resolve(process.argv[2] || "out");
 const FONTS = path.resolve(process.argv[3] || "fonts");
 const BRAND = path.join(__dirname, "../../malang/brand");
 
-// Freedom Founders brand: pine field, cream paper, orange accent; Playfair Display + Inter.
+// Freedom Founders brand: backgrounds are pine green or cream only. Orange and midnight black are
+// for text and buttons only (cream text on green slides for contrast). Playfair Display + Inter.
 const C = { pine: "#2D402D", pineDeep: "#22321F", cream: "#EDE4CC", paper: "#F6F1E3", orange: "#E46C26", ink: "#171717", mute: "#5B5B52" };
 
 const b64 = f => fs.readFileSync(f).toString("base64");
@@ -35,28 +36,23 @@ const CSS = `${FONT_CSS}
 html,body{width:1080px;height:1350px}
 .s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:96px 96px 0;display:flex;flex-direction:column;font-family:Inter,sans-serif}
 .dark{background:${C.pine};color:${C.cream}}
-.light{background:${C.paper};color:${C.pine}}
-.hot{background:${C.orange};color:${C.pineDeep}}
+.light{background:${C.paper};color:${C.ink}}
 .mark{width:64px;height:80px;-webkit-mask:url(${ICON}) center/contain no-repeat;mask:url(${ICON}) center/contain no-repeat;background:${C.orange}}
-.hot .mark{background:${C.pineDeep}}
-.logo{width:420px;height:125px;-webkit-mask:url(${LOGO}) left center/contain no-repeat;mask:url(${LOGO}) left center/contain no-repeat;background:${C.pineDeep}}
+.logo{width:420px;height:125px;-webkit-mask:url(${LOGO}) left center/contain no-repeat;mask:url(${LOGO}) left center/contain no-repeat;background:${C.orange}}
 .tag{font:600 26px Inter;letter-spacing:.14em;text-transform:uppercase;color:${C.orange}}
-.hot .tag{color:${C.pineDeep}}
 h1,h2,p.big{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.02em}
 h1{font-size:116px;line-height:1.02}
 h2{font-size:84px;line-height:1.06}
 p.big{font-size:76px;line-height:1.1}
 em{font-style:italic;color:${C.orange}}
-.hot em{color:${C.cream}}
 .ln{display:block}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px}
 .num{font:600 italic 220px/0.8 "Playfair Display",serif;color:${C.orange}}
 .body{font:400 46px/1.45 Inter;color:${C.ink};max-width:880px}
 .foot{height:120px;display:flex;align-items:center;justify-content:space-between;font:600 26px Inter;opacity:.8;border-top:2px solid currentColor;border-color:rgba(127,127,127,.25)}
 .bar{position:absolute;left:0;bottom:0;height:10px;background:${C.orange}}
-.hot .bar{background:${C.pineDeep}}
 .swipe{font:600 30px Inter;color:${C.orange};display:flex;align-items:center;gap:14px}
-.pill{display:inline-block;background:${C.pineDeep};color:${C.cream};font:600 88px/1 "Playfair Display",serif;letter-spacing:.04em;padding:30px 52px 36px;border-radius:999px}
+.pill{display:inline-block;background:${C.orange};color:${C.ink};font:600 88px/1 "Playfair Display",serif;letter-spacing:.04em;padding:30px 52px 36px;border-radius:999px}
 .cta-body{font:400 40px/1.45 Inter;max-width:860px}
 .cta-body b{font-weight:600}
 `;
@@ -79,7 +75,7 @@ function slideHTML(post, i, n, kind, data) {
     cls = "dark";
     inner = `<div class="mark"></div><div class="mid"><div class="tag">The payoff</div><p class="big">${lines(data)}</p></div>`;
   } else {
-    cls = "hot";
+    cls = "dark";
     inner = `<div class="logo"></div><div class="mid" style="gap:44px"><h2 style="font-size:76px">${em(data)}</h2>
       <div class="cta-body">Comment the word below and we'll send you the <b>Freedom Flywheel</b>.</div>
       <div><span class="pill">FLYWHEEL</span></div>
